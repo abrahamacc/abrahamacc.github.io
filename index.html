@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Abraham Ureña Rodríguez</title>
-<meta name="claude:search" content="A bilingual English and Spanish personal portfolio website for a biomedical engineer. It opens with a split-flap message board that flips letters to show his name and degree, next to his portrait, then lists experience, a split-flap departures board of projects with photo and video galleries, research, credentials, volunteering and skills. Visitors can switch language, filter projects, and copy contact details. Also known as a resume site, online CV or profile page.">
+<meta name="claude:search" content="A bilingual English and Spanish personal portfolio website for a biomedical engineer. It opens with a split-flap message board that flips letters to show his name and degree, next to his portrait, then lists experience, split-flap departures boards of projects, one per area, with photo and video galleries, research, credentials, volunteering and skills. Visitors can switch language, jump between project areas, open galleries and copy contact details. Also known as a resume site, online CV or profile page.">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f7fd">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d131b">
 <meta name="description" content="Biomedical Engineer from Tecnológico de Monterrey. Clinical research at Boston Children's Hospital – Harvard Medical School, medical device service, AI-powered assistive devices.">
@@ -139,23 +139,27 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 .reelband::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 55%,rgba(34,115,224,.16),transparent 70%);pointer-events:none}
 .reelband h2{color:#fff}.reelband .lede{color:#a7afb8}
 .chips{display:flex;gap:8px;margin:-12px 0 8px;overflow-x:auto;scrollbar-width:none;padding:2px}
-.chips button{flex:none;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid #2c3137;background:#15181b;color:#d7dce1;font:500 14px Inter;cursor:pointer;transition:background-color 200ms ease,color 200ms ease,border-color 200ms ease,transform 160ms var(--ease-out)}
-.chips button span{opacity:.55;margin-left:6px;font-variant-numeric:tabular-nums}
-.chips button:active{transform:scale(.96)}
-@media(hover:hover) and (pointer:fine){.chips button:hover{border-color:#5d6670;color:#fff}}
-.chips button[aria-pressed=true]{background:#fff;color:#0c0e10;border-color:#fff}
-.chips button i{display:inline-block;width:9px;height:12px;border-radius:2px;margin-right:8px;vertical-align:-1px}
-.dwrap{position:relative;margin-top:26px}
-.dboard{container-type:inline-size;background:#141516;border-radius:18px;padding:22px 2.2cqi 18px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.06)}
+.chips a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #2c3137;background:#15181b;color:#e6e9ec;font:500 14.5px Inter;text-decoration:none;transition:border-color 200ms ease,color 200ms ease,transform 160ms var(--ease-out)}
+.chips a span{opacity:.55;margin-left:7px;font-variant-numeric:tabular-nums}
+.chips a i{display:inline-block;width:10px;height:13px;border-radius:2px;margin-right:9px}
+.chips a:active{transform:scale(.96)}
+@media(hover:hover) and (pointer:fine){.chips a:hover{border-color:#5d6670;color:#fff}}
+.area{margin-top:34px;scroll-margin-top:84px}
+.ahead{display:flex;align-items:center;gap:12px;font:800 clamp(20px,2.4vw,26px)/1.1 Archivo;color:#fff;margin:0 0 14px}
+.ahead i{width:14px;height:20px;border-radius:3px;flex:none}
+.ahead span{font:600 14px Inter;color:#8b9096}
+.dwrap{position:relative;margin-top:22px}
+.dboard{container-type:inline-size;background:#141516;border-radius:18px;padding:18px 2cqi;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.06)}
 .dhead{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:.35cqi;margin:0 0 10px;padding:0 6px;color:#8b9096;font:600 13px Inter}
-.drows{display:grid;gap:5px}
+.drows{display:grid;gap:6px}
 .drow{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:.35cqi;padding:4px 6px;border:0;border-radius:8px;background:transparent;cursor:pointer;width:100%;transition:background-color 200ms ease}
 .drow:disabled{cursor:default}
-.drow .t{aspect-ratio:.74;font-size:calc(100cqi / var(--n) * .56);border-radius:3px}
+.drow .t{aspect-ratio:.76;font-size:calc(100cqi / var(--n) * .58);border-radius:4px}
+.dboard{--n:30}
 .drow .t.dim{color:#9aa1a8}
 .drow:not(:disabled):focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .drow.on{background:#2a2f35}
-.dlegend{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px;color:#a7afb8;font:500 14px Inter}
+.dlegend{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0;color:#a7afb8;font:500 14px Inter}
 .dhint{display:inline-flex;align-items:center;gap:10px;color:#fff;font-weight:600;background:color-mix(in srgb,var(--acc) 22%,transparent);border:1px solid color-mix(in srgb,var(--acc) 55%,transparent);padding:9px 14px;border-radius:999px}
 .dhint svg{flex:none;color:var(--acc)}
 #dcount{white-space:nowrap}
@@ -166,7 +170,7 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 .peek::after{content:attr(data-n);position:absolute;left:12px;bottom:12px;font:600 12px Inter;color:#fff;background:rgba(0,0,0,.5);backdrop-filter:blur(8px);padding:4px 9px;border-radius:999px}
 .peek[data-n=""]::after{display:none}
 @media(hover:none),(max-width:900px){.peek{display:none}}
-@media(max-width:600px){.dboard{padding:14px 10px 12px;border-radius:12px}.dhead{font-size:12px}.drows{gap:3px}.drow{padding:3px 2px}}
+@media(max-width:600px){.dboard{padding:10px 8px;border-radius:12px}.drows{gap:4px}.drow{padding:3px 2px}.drow .t{font-size:calc(100cqi / var(--n) * .6)}.drow{row-gap:4px}.drows{gap:10px}}
 /* project viewer */
 .pd{border:0;padding:0;margin:auto;width:min(1180px,calc(100vw - 32px));max-height:calc(100dvh - 32px);border-radius:22px;background:var(--card);color:var(--ink);overflow:hidden;box-shadow:0 40px 120px -20px rgba(0,0,0,.6)}
 .pd::backdrop{background:rgba(5,7,9,.72);backdrop-filter:blur(6px)}
@@ -198,11 +202,11 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 </style>
 <section class="band reelband" id="projects"><div class="wrap">
   <h2 data-i="hProj">Projects</h2>
-  <p class="lede" data-i="lProj">Devices, software, research and lab work I designed, built and validated. Pick a branch and the board updates.</p>
-  <div class="chips" id="chips" role="group" aria-label="Filter projects"></div>
+  <p class="lede" data-i="lProj">Devices, software, research and lab work I designed, built and validated, grouped by area.</p>
+  <nav class="chips" id="chips" aria-label="Project areas"></nav>
   <div class="dwrap" id="dwrap">
-    <div class="dlegend"><span class="dhint"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 9.5a2 2 0 0 1 4 0V12"/><path d="M17 11a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1.5a6 6 0 0 1-4.6-2.2L4.3 16.5a2 2 0 0 1 3-2.6L9 15.5"/></svg><span data-i="dHint">Tap or click a project to see its photos, videos and full story.</span></span><span id="dcount"></span></div>
-    <div class="dboard"><div class="dhead" id="dhead"></div><div class="drows" id="drows"></div></div>
+    <div class="dlegend"><span class="dhint"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 9.5a2 2 0 0 1 4 0V12"/><path d="M17 11a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1.5a6 6 0 0 1-4.6-2.2L4.3 16.5a2 2 0 0 1 3-2.6L9 15.5"/></svg><span data-i="dHint">Tap or click a project to see its photos, videos and full story.</span></span></div>
+    <div id="boards"></div>
     <div class="peek" id="peek" aria-hidden="true"></div>
   </div>
 </div>
@@ -475,7 +479,12 @@ const SITE = {
     research: { en: "Research", es: "Investigación" }, wetlab: { en: "Wet lab", es: "Laboratorio húmedo" }
   },
 
-  // short branch names for the board (max 11 letters)
+  // one split-flap board per area (each project sits under its first category)
+  areas: {
+    device: { en: "Medical devices", es: "Dispositivos médicos" }, ai: { en: "AI & data", es: "IA y datos" }, mech: { en: "Mechanical design", es: "Diseño mecánico" },
+    clinical: { en: "Clinical engineering", es: "Ingeniería clínica" }, lab: { en: "Research & wet lab", es: "Investigación y laboratorio" }
+  },
+  // short branch names (max 11 letters)
   short: {
     device: { en: "DEVICE", es: "DISPOSITIVO" }, ai: { en: "AI & DATA", es: "IA Y DATOS" }, mech: { en: "MECHANICAL", es: "MECÁNICA" },
     clinical: { en: "CLINICAL", es: "CLÍNICA" }, research: { en: "RESEARCH", es: "INVESTIG." }, wetlab: { en: "WET LAB", es: "LAB HÚMEDO" }
@@ -541,7 +550,7 @@ const UI = {
     intro: "Conecto hospitales, datos y dispositivos: un año de investigación clínica en Boston Children's Hospital – Harvard Medical School, servicio práctico a equipo médico y dispositivos asistivos con IA construidos desde cero.",
     cta1: "Contáctame", cta2: "Ver mis proyectos",
     hExp: "Experiencia", lExp: "Del piso del hospital a los clústeres de investigación: servicio en campo a equipo clínico, un año en el hospital de enseñanza de Harvard e investigación aplicada en IA en Monterrey.",
-    hProj: "Proyectos", lProj: "Dispositivos, software, investigación y trabajo de laboratorio que diseñé, construí y validé. Elige una rama y el tablero se actualiza.",
+    hProj: "Proyectos", lProj: "Dispositivos, software, investigación y trabajo de laboratorio que diseñé, construí y validé, agrupados por área.",
     dHint: "Toca o haz clic en un proyecto para ver sus fotos, videos y la historia completa.",
     hRes: "Investigación y presentaciones", lRes: "Trabajo del Fetal-Neonatal Neuroimaging & Developmental Science Center (FNNDSC) en Boston Children's Hospital.",
     hCred: "Formación y certificaciones", lCred: "Título, capacitación y reconocimientos.",
@@ -609,7 +618,7 @@ pb.addEventListener("click", () => { paused = !paused; pb.setAttribute("aria-pre
 
 /* ---------- sections ---------- */
 const sw = c => `<i class="sw" style="background:var(--${c})"></i>`;
-let filter = "all", curList = [];
+let curList = [];
 const M = f => "media/" + f;
 const isVid = f => /\.mp4$/i.test(f);
 const poster = f => M(f.replace(/\.mp4$/i, ".jpg"));
@@ -618,79 +627,92 @@ function mediaEl(f) {
     ? `<video src="${esc(M(f))}" poster="${esc(poster(f))}" muted loop playsinline${reduce ? "" : " autoplay"}></video>`
     : `<img src="${esc(M(f))}" alt="" decoding="async">`;
 }
-const BCOL = { device: "b", ai: "y", mech: "o", clinical: "r", research: "g", wetlab: "w" };
+const BCOL = { device: "b", ai: "y", mech: "o", clinical: "r", lab: "g" };
+const BCOL_SET = new Set(Object.values(BCOL));
+const areaOf = p => (p.cat[0] === "research" || p.cat[0] === "wetlab") ? "lab" : p.cat[0];
 const narrow = matchMedia("(max-width: 700px)");
-let rowsEl = [], layoutCols = 0;
-const cols = () => narrow.matches ? [["c", 1], [" ", 1], ["name", 18]] : [["c", 1], [" ", 1], ["name", 18], [" ", 1], ["branch", 11], [" ", 1], ["status", 10]];
-const colCount = () => cols().reduce((a, [, w]) => a + w, 0);
-const pad = (t, n) => { const c = [...String(t).toUpperCase()].slice(0, n); while (c.length < n) c.push(" "); return c; };
-function rowChars(p) {
-  if (!p) return Array(colCount()).fill(" ");
-  return cols().flatMap(([k, n]) => k === "c" ? [BCOL[p.cat[0]] || "w"] : k === " " ? [" "] : k === "name" ? pad(L(p.board), n) : k === "branch" ? pad(L(SITE.short[p.cat[0]]), n) : pad(L(p.status), n));
-}
-function buildBoard() {
-  const C = cols(), n = colCount();
-  layoutCols = n;
-  $("#dwrap").style.setProperty("--n", n);
-  let x = 1;
-  $("#dhead").innerHTML = C.map(([k, w]) => { const h = { name: X("hName"), branch: X("hBranch"), status: X("hStatus") }[k]; const out = h ? `<span style="grid-column:${x} / span ${w}">${h}</span>` : ""; x += w; return out; }).join("");
-  $("#drows").innerHTML = SITE.projects.map(() => `<button type="button" class="drow"></button>`).join("");
-  rowsEl = [...$("#drows").children].map(r => ({ el: r, tiles: makeGrid(r, n) }));
-}
-function renderProjects(animate) {
-  if (layoutCols !== colCount() || !rowsEl.length) buildBoard();
-  else { let x = 1; $("#dhead").innerHTML = cols().map(([k, w]) => { const h = { name: X("hName"), branch: X("hBranch"), status: X("hStatus") }[k]; const out = h ? `<span style="grid-column:${x} / span ${w}">${h}</span>` : ""; x += w; return out; }).join(""); }
-  curList = SITE.projects.filter(p => filter === "all" || p.cat.includes(filter));
-  const nameEnd = 20;
-  rowsEl.forEach((r, i) => {
-    const p = curList[i];
-    r.el.disabled = !p; r.el.dataset.k = i;
-    if (p) { r.el.setAttribute("aria-label", `${L(p.title)} · ${L(SITE.categories[p.cat[0]])} · ${L(p.status)}`); r.el.removeAttribute("aria-hidden"); r.el.tabIndex = 0; }
-    else { r.el.removeAttribute("aria-label"); r.el.setAttribute("aria-hidden", "true"); r.el.tabIndex = -1; }
-    const chars = rowChars(p);
-    if (animate) r.tiles.forEach(t => { if (t.dataset.ch !== " ") t.dataset.ch = ""; });
-    chars.forEach((ch, j) => { const t = r.tiles[j]; if (t.dataset.ch === ch) return; t.dataset.ch = ch; flipTo(t, ch, i * 45 + j * 14 + Math.random() * 60); });
-    r.tiles.forEach((t, j) => t.classList.toggle("dim", j > nameEnd));
+const NAME = 18, STAT = 10;
+const MW = 12; // phone: names wrap onto two lines of 12 bigger tiles
+const cols = () => narrow.matches ? MW : NAME + 2 + STAT;
+const tileCount = () => narrow.matches ? MW * 2 : cols();
+function wrap2(t, st) {
+  const lines = [""];
+  String(t).toUpperCase().split(" ").forEach(w => {
+    const cur = lines[lines.length - 1];
+    if (!cur) lines[lines.length - 1] = w.slice(0, MW);
+    else if ((cur + " " + w).length <= MW) lines[lines.length - 1] = cur + " " + w;
+    else lines.push(w.slice(0, MW));
   });
-  $("#dcount").textContent = `${curList.length} ${X(curList.length === 1 ? "project" : "projects")}`;
-  $("#chips").innerHTML = Object.entries(SITE.categories).map(([k, v]) => {
-    const n = k === "all" ? SITE.projects.length : SITE.projects.filter(p => p.cat.includes(k)).length;
-    return n ? `<button type="button" data-f="${k}" aria-pressed="${k === filter}">${k !== "all" ? `<i style="background:var(--${BCOL[k]})"></i>` : ""}${esc(L(v))}<span>${n}</span></button>` : "";
-  }).join("");
+  return [...pad(lines[0] || "", MW), ...pad(lines[1] || st || "", MW)];
+}
+const pad = (t, n) => { const c = [...String(t).toUpperCase()].slice(0, n); while (c.length < n) c.push(" "); return c; };
+const oneLine = p => [...wrap2(L(p.board))].slice(MW).every(c => c === " ");
+const rowChars = p => narrow.matches ? wrap2(L(p.board), L(p.status)) : [...pad(L(p.board), NAME), " ", " ", ...pad(L(p.status), STAT)];
+let rows = [], seen = new WeakSet();
+function renderProjects() {
+  const n = cols();
+  const areas = Object.keys(SITE.areas).map(k => ({ k, list: SITE.projects.filter(p => areaOf(p) === k) })).filter(a => a.list.length);
+  curList = areas.flatMap(a => a.list);
+  $("#boards").innerHTML = areas.map(a => `
+    <div class="area" id="area-${a.k}">
+      <h3 class="ahead"><i style="background:var(--${BCOL[a.k]})"></i>${esc(L(SITE.areas[a.k]))}<span>${a.list.length}</span></h3>
+      <div class="dboard" style="--n:${n}"><div class="drows">${a.list.map(() => `<button type="button" class="drow"></button>`).join("")}</div></div>
+    </div>`).join("");
+  rows = [...$("#boards").querySelectorAll(".drow")].map((el, i) => {
+    const p = curList[i]; el.dataset.k = i;
+    el.setAttribute("aria-label", `${L(p.title)} · ${L(p.status)}`);
+    return { el, p, tiles: makeGrid(el, tileCount()) };
+  });
+  rows.forEach(r => { const st = narrow.matches && oneLine(r.p); r.tiles.forEach((t, j) => t.classList.toggle("dim", narrow.matches ? st && j >= MW : j > NAME)); });
+  $("#chips").innerHTML = areas.map(a => `<a href="#area-${a.k}"><i style="background:var(--${BCOL[a.k]})"></i>${esc(L(SITE.areas[a.k]))}<span>${a.list.length}</span></a>`).join("");
+  seen = new WeakSet();
+  document.querySelectorAll(".area .dboard").forEach(b => io.observe(b));
   hidePeek();
 }
-$("#chips").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.dataset.f === filter) return; filter = b.dataset.f; renderProjects(true); });
-narrow.addEventListener("change", () => { rowsEl = []; renderProjects(true); });
+/* each board flips its letters in the first time it comes into view */
+const flipBoard = b => {
+  [...b.querySelectorAll(".drow")].forEach((el, i) => {
+    const r = rows[+el.dataset.k];
+    rowChars(r.p).forEach((ch, j) => { const t = r.tiles[j]; if (t.dataset.ch === ch) return; t.dataset.ch = ch; flipTo(t, ch, i * 70 + j * 16 + Math.random() * 60); });
+  });
+};
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting && !seen.has(e.target)) { seen.add(e.target); flipBoard(e.target); io.unobserve(e.target); }
+}), { rootMargin: "0px 0px -15% 0px" });
+narrow.addEventListener("change", () => renderProjects());
+$("#chips").addEventListener("click", e => {
+  const a = e.target.closest("a"); if (!a) return;
+  e.preventDefault();
+  document.querySelector(a.getAttribute("href"))?.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+});
 
-/* hover: the row re-flips and a picture slides in beside it */
+/* hover: the row re-flips and a picture slides in beside the cursor */
 const peek = $("#peek");
 let peekK = -1;
 function showPeek(row) {
-  const k = +row.dataset.k, p = curList[k]; if (!p) return;
-  rowsEl.forEach(r => r.el.classList.toggle("on", r.el === row));
+  const k = +row.dataset.k, r = rows[k]; if (!r) return;
+  rows.forEach(x => x.el.classList.toggle("on", x.el === row));
   if (k === peekK) return; peekK = k;
-  const r = rowsEl[k];
-  if (!reduce) rowChars(p).forEach((ch, j) => { if (ch !== " " && !BCOL_SET.has(ch)) { r.tiles[j].dataset.ch = ch; flipTo(r.tiles[j], ch, j * 12); } });
-  if (!p.media.length) { peek.classList.remove("on"); return; }
-  const n = p.media.length;
-  peek.innerHTML = mediaEl(p.media[0]); peek.dataset.n = n > 1 ? `+${n - 1}` : "";
+  if (!reduce) rowChars(r.p).forEach((ch, j) => { if (ch !== " ") { r.tiles[j].dataset.ch = ch; flipTo(r.tiles[j], ch, j * 12); } });
+  if (!r.p.media.length) { peek.classList.remove("on"); return; }
+  const n = r.p.media.length;
+  peek.innerHTML = mediaEl(r.p.media[0]); peek.dataset.n = n > 1 ? `+${n - 1}` : "";
   const box = $("#dwrap").getBoundingClientRect(), rb = row.getBoundingClientRect(), h = peek.offsetHeight;
   const y = Math.max(0, Math.min(box.height - h, rb.top - box.top + rb.height / 2 - h / 2));
   peek.style.setProperty("--y", y + "px"); peek.classList.add("on");
 }
-const BCOL_SET = new Set(Object.values(BCOL));
-function hidePeek() { peek.classList.remove("on"); peekK = -1; rowsEl.forEach(r => r.el.classList.remove("on")); setTimeout(() => { if (peekK < 0) peek.innerHTML = ""; }, 300); }
-$("#drows").addEventListener("pointerover", e => { const row = e.target.closest(".drow"); if (row && !row.disabled && e.pointerType === "mouse") showPeek(row); });
-$("#drows").addEventListener("pointermove", e => {
+function hidePeek() { peek.classList.remove("on"); peekK = -1; rows.forEach(r => r.el.classList.remove("on")); setTimeout(() => { if (peekK < 0) peek.innerHTML = ""; }, 300); }
+const B = $("#boards");
+B.addEventListener("pointerover", e => { const row = e.target.closest(".drow"); if (row && e.pointerType === "mouse") showPeek(row); else if (!row) hidePeek(); });
+B.addEventListener("pointermove", e => {
   if (e.pointerType !== "mouse") return;
   const box = $("#dwrap").getBoundingClientRect(), w = peek.offsetWidth;
-  const x = Math.max(0, Math.min(box.width - w + 40, e.clientX - box.left + 36));
-  peek.style.setProperty("--x", x + "px");
+  peek.style.setProperty("--x", Math.max(0, Math.min(box.width - w + 40, e.clientX - box.left + 36)) + "px");
 });
-$("#drows").addEventListener("focusin", e => { const row = e.target.closest(".drow"); if (row && !row.disabled) showPeek(row); });
+B.addEventListener("focusin", e => { const row = e.target.closest(".drow"); if (row) showPeek(row); });
 $("#dwrap").addEventListener("pointerleave", hidePeek);
-$("#drows").addEventListener("focusout", e => { if (!$("#drows").contains(e.relatedTarget)) hidePeek(); });
-$("#drows").addEventListener("click", e => { const row = e.target.closest(".drow"); if (row && !row.disabled) openProject(curList[+row.dataset.k]); });
+B.addEventListener("focusout", e => { if (!B.contains(e.relatedTarget)) hidePeek(); });
+B.addEventListener("click", e => { const row = e.target.closest(".drow"); if (row) openProject(rows[+row.dataset.k].p); });
 
 /* project viewer */
 const pd = $("#pd"), gt = $("#gtrack");
@@ -730,7 +752,7 @@ $("#pdx").addEventListener("click", closePd);
 pd.addEventListener("click", e => { if (e.target === pd) closePd(); });
 pd.addEventListener("cancel", e => { e.preventDefault(); closePd(); });
 let lastRow = null;
-$("#drows").addEventListener("click", e => lastRow = e.target.closest(".drow"), true);
+$("#boards").addEventListener("click", e => lastRow = e.target.closest(".drow"), true);
 pd.addEventListener("close", () => { gt.querySelectorAll("video").forEach(v => v.pause()); lastRow?.focus({ preventScroll: true }); });
 
 function render() {
