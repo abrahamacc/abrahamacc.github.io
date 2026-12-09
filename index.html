@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Abraham Ureña Rodríguez</title>
-<meta name="claude:search" content="A bilingual English and Spanish personal portfolio website for a biomedical engineer. It opens with a split-flap message board that flips letters to show his name and degree, next to his portrait, then lists experience, projects, research, credentials, volunteering and skills. Visitors can switch language, filter projects, and copy contact details. Also known as a resume site, online CV or profile page.">
+<meta name="claude:search" content="A bilingual English and Spanish personal portfolio website for a biomedical engineer. It opens with a split-flap message board that flips letters to show his name and degree, next to his portrait, then lists experience, a split-flap departures board of projects with photo and video galleries, research, credentials, volunteering and skills. Visitors can switch language, filter projects, and copy contact details. Also known as a resume site, online CV or profile page.">
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f2f7fd">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0d131b">
 <meta name="description" content="Biomedical Engineer from Tecnológico de Monterrey. Clinical research at Boston Children's Hospital – Harvard Medical School, medical device service, AI-powered assistive devices.">
@@ -73,7 +73,7 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 <style>
 .hero{padding:clamp(28px,5vw,64px) 0 clamp(48px,6vw,80px)}
 .board{container-type:inline-size;background:var(--board);border-radius:18px;padding:3.2cqi 2.6cqi;box-shadow:0 30px 60px -30px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.06);cursor:pointer}
-.grid{display:grid;grid-template-columns:repeat(22,1fr);gap:.55cqi}
+.grid{display:grid;grid-template-columns:repeat(22,1fr);gap:.55cqi;min-height:33.7cqi;align-content:start}
 .t{aspect-ratio:.78;border-radius:.5cqi;background:#1e2022;color:var(--w);display:grid;place-items:center;font:700 3.15cqi/1 Archivo,sans-serif;position:relative;overflow:hidden;box-shadow:inset 0 -.25cqi 0 rgba(0,0,0,.35)}
 .t::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(0,0,0,.55)}
 .t.cr{background:var(--r)}.t.co{background:var(--o)}.t.cy{background:var(--y)}.t.cg{background:var(--g)}.t.cb{background:var(--b)}.t.cw{background:var(--w)}.t.cv{background:var(--mxg)}.t.cx{background:var(--mxr)}
@@ -135,43 +135,89 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 </div></section>
 
 <style>
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:-12px 0 28px}
-.chips button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:500 14px Inter;cursor:pointer;transition:background-color 200ms ease,color 200ms ease,border-color 200ms ease,transform 160ms var(--ease-out)}
+.reelband{background:#0c0e10;color:#f2f2ee;border-top:0;position:relative;overflow:hidden;--cw:min(400px,72vw)}
+.reelband::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 55%,rgba(34,115,224,.16),transparent 70%);pointer-events:none}
+.reelband h2{color:#fff}.reelband .lede{color:#a7afb8}
+.chips{display:flex;gap:8px;margin:-12px 0 8px;overflow-x:auto;scrollbar-width:none;padding:2px}
+.chips button{flex:none;min-height:42px;padding:0 16px;border-radius:999px;border:1px solid #2c3137;background:#15181b;color:#d7dce1;font:500 14px Inter;cursor:pointer;transition:background-color 200ms ease,color 200ms ease,border-color 200ms ease,transform 160ms var(--ease-out)}
+.chips button span{opacity:.55;margin-left:6px;font-variant-numeric:tabular-nums}
 .chips button:active{transform:scale(.96)}
-@media(hover:hover) and (pointer:fine){.chips button:hover{border-color:var(--acc)}}
-.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.pg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.pc{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:transform 300ms var(--ease-out),box-shadow 300ms ease,border-color 300ms ease}
-@media(hover:hover) and (pointer:fine){.pc:hover{transform:translateY(-2px);box-shadow:0 18px 40px -24px rgba(0,0,0,.35);border-color:color-mix(in srgb,var(--acc) 35%,var(--line))}.pc:hover .pv img{transform:scale(1.03)}}
-.pg.enter .pc{animation:rise 420ms var(--ease-out) both;animation-delay:calc(var(--i) * 45ms)}
-.pv{aspect-ratio:16/10;background:var(--board);display:grid;place-items:center;overflow:hidden;container-type:inline-size}
-.pv img{width:100%;height:100%;object-fit:cover;transition:transform 600ms var(--ease-out)}
-.mini{display:grid;grid-template-columns:repeat(9,1fr);gap:1cqi;width:84%}
-.mini .t{font-size:6cqi;border-radius:1cqi}
-.pb{padding:20px 22px 24px;display:flex;flex-direction:column;gap:8px;flex:1}
-.pb .meta{font-size:13px;color:var(--mute);font-weight:500}
-.pb p{margin:0;color:var(--mute);font-size:15px}
-.pb details{margin-top:auto;padding-top:6px}.pb summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--acc);min-height:40px;display:flex;align-items:center;gap:6px;list-style:none}
-.pb summary::-webkit-details-marker{display:none}
-.pb summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform 240ms var(--ease-out)}
-.pb details[open] summary::after{transform:translateY(1px) rotate(-135deg)}
-.pb details ul{margin:4px 0 0;padding-left:18px;font-size:14.5px}
-.pb details[open] ul{animation:rise 260ms var(--ease-out) both}
-.pc.big{grid-column:span 2}.pc.big .pv{aspect-ratio:auto;min-height:280px}
-@media(max-width:960px){.pg{grid-template-columns:1fr 1fr}}
-@media(max-width:620px){.pg{grid-template-columns:1fr}.pc.big{grid-column:auto}}
+@media(hover:hover) and (pointer:fine){.chips button:hover{border-color:#5d6670;color:#fff}}
+.chips button[aria-pressed=true]{background:#fff;color:#0c0e10;border-color:#fff}
+.chips button i{display:inline-block;width:9px;height:12px;border-radius:2px;margin-right:8px;vertical-align:-1px}
+.dwrap{position:relative;margin-top:26px}
+.dboard{container-type:inline-size;background:#141516;border-radius:18px;padding:22px 2.2cqi 18px;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.06)}
+.dhead{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:.35cqi;margin:0 0 10px;padding:0 6px;color:#8b9096;font:600 13px Inter}
+.drows{display:grid;gap:5px}
+.drow{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:.35cqi;padding:4px 6px;border:0;border-radius:8px;background:transparent;cursor:pointer;width:100%;transition:background-color 200ms ease}
+.drow:disabled{cursor:default}
+.drow .t{aspect-ratio:.74;font-size:calc(100cqi / var(--n) * .56);border-radius:3px}
+.drow .t.dim{color:#9aa1a8}
+.drow:not(:disabled):focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.drow.on{background:#2a2f35}
+.dlegend{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 14px;color:#a7afb8;font:500 14px Inter}
+.dhint{display:inline-flex;align-items:center;gap:10px;color:#fff;font-weight:600;background:color-mix(in srgb,var(--acc) 22%,transparent);border:1px solid color-mix(in srgb,var(--acc) 55%,transparent);padding:9px 14px;border-radius:999px}
+.dhint svg{flex:none;color:var(--acc)}
+#dcount{white-space:nowrap}
+@media(max-width:600px){#dcount{display:none}.dhint{font-size:13.5px}}
+.peek{position:absolute;left:0;top:0;width:min(250px,24vw);aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:#15181b;box-shadow:0 30px 60px -20px rgba(0,0,0,.85);pointer-events:none;opacity:0;transform:translate(var(--x,0),var(--y,0)) scale(.94);transition:opacity 220ms ease,transform 420ms var(--ease-out);z-index:3}
+.peek.on{opacity:1;transform:translate(var(--x,0),var(--y,0)) scale(1)}
+.peek img,.peek video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.peek::after{content:attr(data-n);position:absolute;left:12px;bottom:12px;font:600 12px Inter;color:#fff;background:rgba(0,0,0,.5);backdrop-filter:blur(8px);padding:4px 9px;border-radius:999px}
+.peek[data-n=""]::after{display:none}
+@media(hover:none),(max-width:900px){.peek{display:none}}
+@media(max-width:600px){.dboard{padding:14px 10px 12px;border-radius:12px}.dhead{font-size:12px}.drows{gap:3px}.drow{padding:3px 2px}}
+/* project viewer */
+.pd{border:0;padding:0;margin:auto;width:min(1180px,calc(100vw - 32px));max-height:calc(100dvh - 32px);border-radius:22px;background:var(--card);color:var(--ink);overflow:hidden;box-shadow:0 40px 120px -20px rgba(0,0,0,.6)}
+.pd::backdrop{background:rgba(5,7,9,.72);backdrop-filter:blur(6px)}
+.pd[open]{display:grid;grid-template-columns:1.35fr 1fr;animation:pop 320ms var(--ease-out)}
+.pd[open]::backdrop{animation:fade 260ms ease}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.97)}}@keyframes fade{from{opacity:0}}
+.pd.closing{animation:out 180ms var(--ease-out) forwards}.pd.closing::backdrop{animation:fadeout 180ms ease forwards}
+@keyframes out{to{opacity:0;transform:translateY(8px) scale(.98)}}@keyframes fadeout{to{opacity:0}}
+.gal{position:relative;background:#0c0e10;min-height:0;display:grid;grid-template-rows:1fr auto}
+.gtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:min(70dvh,680px)}
+.gtrack::-webkit-scrollbar{display:none}
+.gtrack>*{flex:none;width:100%;height:100%;object-fit:contain;scroll-snap-align:center;background:#0c0e10}
+.gtrack .mini{display:grid;grid-template-columns:repeat(9,1fr);align-content:center;gap:1cqi;padding:0 10%;container-type:inline-size}.gtrack .mini .t{font-size:6cqi;border-radius:1cqi}
+.thumbs{display:flex;gap:8px;padding:12px;overflow-x:auto;scrollbar-width:none}
+.thumbs button{flex:none;width:64px;height:64px;border-radius:10px;overflow:hidden;border:2px solid transparent;padding:0;background:#15181b;cursor:pointer;opacity:.55;transition:opacity 200ms ease,border-color 200ms ease,transform 160ms var(--ease-out);position:relative}
+.thumbs button img{width:100%;height:100%;object-fit:cover}
+.thumbs button.v::after{content:"";position:absolute;inset:0;margin:auto;width:0;height:0;border-left:12px solid #fff;border-top:8px solid transparent;border-bottom:8px solid transparent;filter:drop-shadow(0 1px 2px #000)}
+.thumbs button[aria-current=true]{opacity:1;border-color:var(--acc)}.thumbs button:active{transform:scale(.94)}
+.gnav{position:absolute;top:calc(50% - 40px);width:44px;height:44px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font:600 18px Inter;cursor:pointer;backdrop-filter:blur(6px)}
+.gnav.l{left:12px}.gnav.r{right:12px}
+.pdi{padding:clamp(24px,3vw,40px);overflow-y:auto;max-height:calc(100dvh - 32px);display:flex;flex-direction:column;gap:10px}
+.pdi .meta{font-size:13px;color:var(--mute);font-weight:600}
+.pdi h3{font-size:clamp(26px,3vw,34px);font-weight:800;letter-spacing:-.02em}
+.pdi p{margin:0;color:var(--mute);font-size:16.5px}
+.pdi ul{margin:6px 0 0;padding-left:18px}.pdi li{margin:7px 0}
+.pdx{position:absolute;top:14px;right:14px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);font:500 22px/1 Inter;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.2);transition:transform 160ms var(--ease-out)}
+.pdx:active{transform:scale(.92)}
+@media(max-width:860px){.pd[open]{grid-template-columns:1fr;overflow-y:auto}.gtrack{height:56dvh}.pdi{max-height:none;overflow:visible}}
 </style>
-<section class="band" id="projects"><div class="wrap">
+<section class="band reelband" id="projects"><div class="wrap">
   <h2 data-i="hProj">Projects</h2>
-  <p class="lede" data-i="lProj">Devices, software and analyses I designed, built and validated, from AI wearables to circuit boards.</p>
+  <p class="lede" data-i="lProj">Devices, software, research and lab work I designed, built and validated. Pick a branch and the board updates.</p>
   <div class="chips" id="chips" role="group" aria-label="Filter projects"></div>
-  <div class="pg" id="pgrid"></div>
-</div></section>
+  <div class="dwrap" id="dwrap">
+    <div class="dlegend"><span class="dhint"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5a2 2 0 0 1 4 0v6"/><path d="M13 9.5a2 2 0 0 1 4 0V12"/><path d="M17 11a2 2 0 0 1 4 0v4a7 7 0 0 1-7 7h-1.5a6 6 0 0 1-4.6-2.2L4.3 16.5a2 2 0 0 1 3-2.6L9 15.5"/></svg><span data-i="dHint">Tap or click a project to see its photos, videos and full story.</span></span><span id="dcount"></span></div>
+    <div class="dboard"><div class="dhead" id="dhead"></div><div class="drows" id="drows"></div></div>
+    <div class="peek" id="peek" aria-hidden="true"></div>
+  </div>
+</div>
+</section>
+<dialog class="pd" id="pd" aria-labelledby="pdt">
+  <button type="button" class="pdx" id="pdx" aria-label="Close">×</button>
+  <div class="gal"><div class="gtrack" id="gtrack"></div><button type="button" class="gnav l" id="gl" aria-label="Previous photo">←</button><button type="button" class="gnav r" id="gr" aria-label="Next photo">→</button><div class="thumbs" id="thumbs"></div></div>
+  <div class="pdi"><div class="meta" id="pdm"></div><h3 id="pdt"></h3><p id="pdp"></p><ul id="pdu"></ul><div class="tags" id="pdtags"></div></div>
+</dialog>
 
 <style>
 .pub{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:22px 0;border-top:1px solid var(--line)}
 .pub:first-child{border-top:0}
 .role{font:700 13px Inter;align-self:start;justify-self:start;padding:4px 10px;border-radius:6px;color:#fff}
+.role.r-o,.role.r-y,.role.r-w{color:#1a1206}.role.r-g{background:#1d7a4c!important}
 .pub h3{font-size:19px}.pub p{margin:6px 0 0;color:var(--mute)}
 @media(max-width:640px){.pub{grid-template-columns:1fr;gap:8px}}
 </style>
@@ -313,9 +359,12 @@ const SITE = {
       tags: { en: ["Speaker coaching", "Public speaking", "Events"], es: ["Asesoría a ponentes", "Hablar en público", "Eventos"] } }
   ],
 
-  // cat: device | ai | mech | clinical   ·   big: true = wide card   ·   img: photo path   ·   flap: 2 words, max 9 letters each
+  // cat: device | ai | mech | clinical | research | wetlab
+  // media: files in the media/ folder, first one is the cover. .jpg = photo, .mp4 = video (its poster is the same name .jpg)
+  // board: name on the split-flap board (max 18 letters) · status: max 10 letters
+  // flap: 2 words (max 9 letters) shown in the viewer when a project has no media
   projects: [
-    { title: "WisenSight", flap: ["WISEN", "SIGHT"], cat: ["device", "ai"], big: true, img: "",
+    { title: "WisenSight", board: { en: "WISENSIGHT", es: "WISENSIGHT" }, status: { en: "PROTOTYPE", es: "PROTOTIPO" }, flap: ["WISEN", "SIGHT"], cat: ["device", "ai"], media: ["wisen-v2.mp4","wisen-v1.mp4","wisen-1.jpg","wisen-2.jpg","wisen-v3.mp4","wisen-3.jpg","wisen-4.jpg","wisen-5.jpg"],
       meta: { en: "Lead developer · team of 3 · 2026", es: "Desarrollador principal · equipo de 3 · 2026" },
       text: { en: "A wearable that detects obstacles and describes the surroundings to blind users through spatial audio.", es: "Un wearable que detecta obstáculos y describe el entorno a personas ciegas mediante audio espacial." },
       points: [
@@ -326,62 +375,110 @@ const SITE = {
         { en: "Designed the housing and a ratchet fit mechanism in Fusion 360, 3D-printed in PETG.", es: "Diseñé la carcasa y un mecanismo de ajuste tipo ratchet en Fusion 360, impresos en 3D en PETG." },
         { en: "Prepared FMEA, regulatory roadmap, ethics assessment and TRL4 checklist.", es: "Preparé el FMEA, la ruta regulatoria, la evaluación ética y la lista de verificación TRL4." }
       ] },
-    { title: { en: "EOG-controlled virtual keyboard", es: "Teclado virtual controlado por EOG" }, flap: { en: ["EOG", "KEYBOARD"], es: ["TECLADO", "EOG"] }, cat: ["ai", "device"], img: "",
-      meta: "IUCRC BRAIN Center · 2024–2025",
-      text: { en: "Eye-movement typing for patients with quadriplegia, with live EEG visualisation and GPT-powered autocomplete.", es: "Escritura con movimientos oculares para pacientes con cuadriplejía, con visualización de EEG en vivo y autocompletado con GPT." },
+    { title: { en: "Fetal brain MRI in heterotaxy", es: "Resonancia cerebral fetal en heterotaxia" }, board: { en: "FETAL BRAIN MRI", es: "MRI CEREBRAL FETAL" }, status: { en: "PRESENTED", es: "PRESENTADO" }, flap: ["FETAL", "MRI"], cat: ["research", "ai"], media: ["fetal-1.jpg","fetal-6.jpg","fetal-7.jpg","fetal-8.jpg","fetal-9.jpg","fetal-2.jpg","fetal-3.jpg","fetal-4.jpg","fetal-5.jpg","fetal-10.jpg","fetal-11.jpg","fetal-12.jpg"],
+      meta: { en: "First author · Boston Children's Hospital · 2025–2026", es: "Primer autor · Boston Children's Hospital · 2025–2026" },
+      text: { en: "How the fetal brain grows when the heart and organs develop on the wrong side of the body, measured on ~90 fetal MRI scans.", es: "Cómo crece el cerebro fetal cuando el corazón y los órganos se desarrollan del lado equivocado del cuerpo, medido en ~90 resonancias fetales." },
       points: [
-        { en: "EEG/EOG signal acquisition and processing (EEGLAB).", es: "Adquisición y procesamiento de señales EEG/EOG (EEGLAB)." },
-        { en: "Language-model autocomplete to speed up communication.", es: "Autocompletado con modelos de lenguaje para agilizar la comunicación." }
+        { en: "Segmented and quality-checked fetal brain MRI from 19 to 37 weeks of gestation.", es: "Segmenté y verifiqué la calidad de resonancias cerebrales fetales de 19 a 37 semanas de gestación." },
+        { en: "Found attenuated cortical growth and reversed thickness asymmetry (p = 0.026).", es: "Encontré crecimiento cortical atenuado y asimetría de grosor invertida (p = 0.026)." },
+        { en: "Poster at the Weinstein Conference 2026 in New York; oral presentation and certificate of excellence at the FNNDSC Symposium 2026.", es: "Póster en la Weinstein Conference 2026 en Nueva York; presentación oral y certificado de excelencia en el FNNDSC Symposium 2026." }
       ] },
-    { title: { en: "Injury-risk prediction from video", es: "Predicción de riesgo de lesión con video" }, flap: { en: ["KNEE +", "ANKLE"], es: ["RODILLA", "TOBILLO"] }, cat: ["ai"], img: "",
+    { title: { en: "EEG: from breadboard to PCB", es: "EEG: del protoboard al PCB" }, board: { en: "EEG TO PCB", es: "EEG A PCB" }, status: { en: "BUILT", es: "CONSTRUIDO" }, flap: ["EEG", "PCB"], cat: ["device"], media: ["pcb-1.jpg","eeg-v1.mp4","pcb-2.jpg","eeg-1.jpg","eeg-v2.mp4","eeg-2.jpg","eeg-3.jpg","eeg-v4.mp4","eeg-4.jpg","eeg-v3.mp4","pcb-3.jpg","pcb-4.jpg","pcb-5.jpg","eeg-v5.mp4","pcb-v2.mp4","pcb-6.jpg"],
+      meta: { en: "Biomedical Instrumentation", es: "Instrumentación Biomédica" },
+      text: { en: "I built an EEG on a breadboard, then turned it into my own printed circuit board and recorded brain signals with gold electrodes.", es: "Construí un EEG en protoboard, lo convertí en mi propia tarjeta de circuito impreso y registré señales cerebrales con electrodos de oro." },
+      points: [
+        { en: "Prototyped the amplification and active-filter stages on a breadboard.", es: "Prototipé las etapas de amplificación y filtros activos en protoboard." },
+        { en: "Designed, simulated, soldered and tested the final PCB.", es: "Diseñé, simulé, soldé y probé la PCB final." },
+        { en: "Recorded EEG with gold electrodes and validated the signal on the oscilloscope.", es: "Registré EEG con electrodos de oro y validé la señal en el osciloscopio." }
+      ] },
+    { title: { en: "ECG acquisition circuit", es: "Circuito de adquisición de ECG" }, board: { en: "ECG CIRCUIT", es: "CIRCUITO ECG" }, status: { en: "BUILT", es: "CONSTRUIDO" }, flap: ["ECG", "HEART"], cat: ["device"], media: ["pcb-v1.mp4","eeg-v7.mp4"],
+      meta: { en: "Biomedical Instrumentation", es: "Instrumentación Biomédica" },
+      text: { en: "An ECG front end with active filters that picks up the heartbeat from surface electrodes and shows the full waveform on the oscilloscope.", es: "Una etapa de adquisición de ECG con filtros activos que capta el latido con electrodos de superficie y muestra la onda completa en el osciloscopio." },
+      points: [
+        { en: "Amplification and active filtering for the cardiac signal.", es: "Amplificación y filtrado activo de la señal cardiaca." },
+        { en: "Electrode placement on the body and live validation of the waveform on the oscilloscope.", es: "Colocación de electrodos en el cuerpo y validación en vivo de la onda en el osciloscopio." }
+      ] },
+    { title: { en: "Stent design and testing", es: "Diseño y prueba de un stent" }, board: { en: "STENT DESIGN", es: "DISEÑO DE STENT" }, status: { en: "SIMULATED", es: "SIMULADO" }, flap: ["STENT", "TEST"], cat: ["mech", "device"], media: ["stent-v1.mp4","stent-1.jpg","stent-2.jpg"],
+      meta: { en: "Biofluids", es: "Biofluidos" },
+      text: { en: "A stent I designed for my biofluids class, tested in two simulations: how it expands, and how blood flows through it.", es: "Un stent que diseñé para mi clase de biofluidos, probado con dos simulaciones: cómo se expande y cómo fluye la sangre a través de él." },
+      points: [
+        { en: "Expansion simulation of the stent structure.", es: "Simulación de la expansión de la estructura del stent." },
+        { en: "Biofluid simulation of flow through the stented vessel.", es: "Simulación de biofluidos del flujo a través del vaso con stent." }
+      ] },
+    { title: { en: "Aortic flow simulation", es: "Simulación de flujo en aorta" }, board: { en: "AORTIC FLOW", es: "FLUJO AÓRTICO" }, status: { en: "SIMULATED", es: "SIMULADO" }, flap: { en: ["AORTA", "FLOW"], es: ["AORTA", "FLUJO"] }, cat: ["mech"], media: ["aorta-v1.mp4","aorta-v2.mp4","aorta-v3.mp4","aorta-1.jpg"],
+      meta: { en: "Biofluids", es: "Biofluidos" },
+      text: { en: "Segmented an aorta and ran fluid-flow simulations in SolidWorks.", es: "Segmenté una aorta y realicé simulaciones de flujo de fluidos en SolidWorks." },
+      points: [{ en: "Geometry segmentation and CFD in SolidWorks.", es: "Segmentación de geometría y CFD en SolidWorks." }] },
+    { title: { en: "Ultrasound test phantom", es: "Phantom para pruebas de ultrasonido" }, board: { en: "US PHANTOM", es: "PHANTOM US" }, status: { en: "BUILT", es: "CONSTRUIDO" }, flap: ["US", "PHANTOM"], cat: ["device"], media: ["phantom-1.jpg","phantom-2.jpg","phantom-3.jpg","phantom-4.jpg","phantom-5.jpg","phantom-6.jpg","phantom-7.jpg","phantom-8.jpg"],
+      meta: { en: "Biomedical imaging", es: "Imagen biomédica" },
+      text: { en: "Built a tissue-mimicking phantom to test and evaluate ultrasound imaging.", es: "Construí un phantom que imita tejido para probar y evaluar imágenes de ultrasonido." },
+      points: [{ en: "Phantom fabrication and imaging tests.", es: "Fabricación del phantom y pruebas de imagen." }] },
+    { title: { en: "Hospital equipment service", es: "Servicio a equipo hospitalario" }, board: { en: "HOSPITAL SERVICE", es: "SERVICIO MÉDICO" }, status: { en: "FIELD WORK", es: "EN CAMPO" }, flap: ["MEDIREM", "SERVICE"], cat: ["clinical", "device"], media: ["medirem-1.jpg","medirem-3.jpg","medirem-2.jpg","medirem-4.jpg","medirem-5.jpg","medirem-6.jpg"],
+      meta: { en: "MEDIREM · Field Service Engineer · 2026", es: "MEDIREM · Ingeniero de Servicio en Campo · 2026" },
+      text: { en: "On-site maintenance and safety testing of medical equipment in operating rooms and critical care, from surgical tables to infant incubators.", es: "Mantenimiento y pruebas de seguridad en sitio de equipo médico en quirófanos y áreas críticas, desde mesas quirúrgicas hasta incubadoras neonatales." },
+      points: [
+        { en: "Preventive and corrective maintenance and metrological verification of multi-brand equipment.", es: "Mantenimiento preventivo y correctivo y verificación metrológica de equipo multimarca." },
+        { en: "Electrical-safety and conformity checks before each device went back into clinical use.", es: "Pruebas de seguridad eléctrica y conformidad antes de que cada equipo regresara a uso clínico." },
+        { en: "Troubleshooting on site and training clinical staff.", es: "Diagnóstico de fallas en sitio y capacitación al personal clínico." }
+      ] },
+    { title: { en: "Injury-risk prediction from video", es: "Predicción de riesgo de lesión con video" }, board: { en: "INJURY RISK AI", es: "RIESGO DE LESIÓN" }, status: { en: "ML MODEL", es: "MODELO ML" }, flap: { en: ["KNEE +", "ANKLE"], es: ["RODILLA", "TOBILLO"] }, cat: ["ai"], media: ["injury-v2.mp4","injury-v1.mp4","injury-1.jpg"],
       meta: "IUCRC BRAIN Center · 2024–2025",
       text: { en: "Neural networks estimating knee and ankle acceleration in adolescent athletes from high-speed video.", es: "Redes neuronales que estiman la aceleración de rodilla y tobillo en deportistas adolescentes a partir de video de alta velocidad." },
       points: [
         { en: "Led the project end to end, from video capture to model.", es: "Lideré el proyecto de principio a fin, de la captura de video al modelo." },
         { en: "Computer vision applied to sports medicine.", es: "Visión por computadora aplicada a la medicina deportiva." }
       ] },
-    { title: { en: "Bioinstrumentation boards", es: "Tarjetas de bioinstrumentación" }, flap: ["EEG ECG", "EMG"], cat: ["device"], img: "",
-      meta: { en: "Biomedical Instrumentation", es: "Instrumentación Biomédica" },
-      text: { en: "Analog and digital PCBs with active filters for EEG, ECG and EMG acquisition.", es: "PCBs analógicas y digitales con filtros activos para adquisición de EEG, ECG y EMG." },
+    { title: { en: "CT bone segmentation and 3D-printed foot", es: "Segmentación ósea en CT y pie impreso en 3D" }, board: { en: "CT FOOT + 3D PRINT", es: "PIE CT + IMPRESIÓN" }, status: { en: "PRINTED", es: "IMPRESO" }, flap: { en: ["CT", "BONE"], es: ["CT", "HUESO"] }, cat: ["ai", "clinical", "mech"], media: ["foot-1.jpg","ct-1.jpg","foot-2.jpg","ct-2.jpg","foot-3.jpg","ct-3.jpg","foot-4.jpg"],
+      meta: { en: "Image Processing", es: "Procesamiento de Imágenes" },
+      text: { en: "A pipeline that segments foot bones from CT scans, then a 3D-printed, articulated model of the result.", es: "Un pipeline que segmenta los huesos del pie a partir de tomografías, y un modelo articulado impreso en 3D del resultado." },
       points: [
-        { en: "Designed, simulated, soldered and tested each board.", es: "Diseñé, simulé, soldé y probé cada tarjeta." },
-        { en: "Validated signal quality against design specifications.", es: "Validé la calidad de la señal contra las especificaciones de diseño." }
+        { en: "Medical image processing and segmentation.", es: "Procesamiento y segmentación de imágenes médicas." },
+        { en: "Printed the bones with flexible joints to test the segmentation and to study foot anatomy for my biomechanics class.", es: "Imprimí los huesos con articulaciones flexibles para probar la segmentación y estudiar la anatomía del pie en mi clase de biomecánica." }
       ] },
-    { title: { en: "Assistive bath bed", es: "Cama de baño asistiva" }, flap: { en: ["BATH", "BED"], es: ["CAMA DE", "BAÑO"] }, cat: ["device", "mech"], img: "",
+    { title: { en: "Insulin and 3T3-L1 spheroids", es: "Insulina y esferoides 3T3-L1" }, board: { en: "3T3-L1 SPHEROIDS", es: "ESFEROIDES 3T3-L1" }, status: { en: "LAB STUDY", es: "ESTUDIO" }, flap: ["3T3-L1", "SPHEROID"], cat: ["wetlab", "research"], media: ["wetlab-1.jpg","wetlab-3.jpg","wetlab-2.jpg","wetlab-4.jpg","wetlab-5.jpg"],
+      meta: { en: "Tissue engineering · wet lab", es: "Ingeniería de tejidos · laboratorio húmedo" },
+      text: { en: "Effect of insulin on the differentiation, morphology and viability of 3T3-L1 spheroids, 3D clusters of the cells used to model fat tissue.", es: "Efecto de la insulina en la diferenciación, morfología y viabilidad de esferoides 3T3-L1, agregados 3D de las células que se usan como modelo de tejido adiposo." },
+      points: [
+        { en: "Cell culture and 3D spheroid formation.", es: "Cultivo celular y formación de esferoides 3D." },
+        { en: "Insulin treatment, staining and microscopy to compare differentiation, shape and viability.", es: "Tratamiento con insulina, tinción y microscopía para comparar diferenciación, forma y viabilidad." }
+      ] },
+    { title: { en: "Achilles recovery boot orthosis", es: "Órtesis para bota de recuperación de Aquiles" }, board: { en: "ACHILLES ORTHOSIS", es: "ÓRTESIS AQUILES" }, status: { en: "CAD MODEL", es: "MODELO CAD" }, flap: { en: ["ORTHO", "SIS"], es: ["ÓRTE", "SIS"] }, cat: ["mech", "device"], media: ["ortho-1.jpg","ortho-v1.mp4","ortho-2.jpg"],
+      meta: { en: "Mechanical design", es: "Diseño mecánico" },
+      text: { en: "Mechanical design of an orthosis for an Achilles-tendon recovery boot in SolidWorks.", es: "Diseño mecánico en SolidWorks de una órtesis para una bota de recuperación del tendón de Aquiles." },
+      points: [{ en: "CAD modelling in SolidWorks.", es: "Modelado CAD en SolidWorks." }] },
+    { title: { en: "EOG-controlled virtual keyboard", es: "Teclado virtual controlado por EOG" }, board: { en: "EOG KEYBOARD", es: "TECLADO EOG" }, status: { en: "PROTOTYPE", es: "PROTOTIPO" }, flap: { en: ["EOG", "KEYBOARD"], es: ["TECLADO", "EOG"] }, cat: ["ai", "device"], media: ["eog-1.jpg"],
+      meta: "IUCRC BRAIN Center · 2024–2025",
+      text: { en: "Eye-movement typing for patients with quadriplegia, with live EEG visualisation and GPT-powered autocomplete.", es: "Escritura con movimientos oculares para pacientes con cuadriplejía, con visualización de EEG en vivo y autocompletado con GPT." },
+      points: [
+        { en: "EEG/EOG signal acquisition and processing (EEGLAB).", es: "Adquisición y procesamiento de señales EEG/EOG (EEGLAB)." },
+        { en: "Language-model autocomplete to speed up communication.", es: "Autocompletado con modelos de lenguaje para agilizar la comunicación." }
+      ] },
+    { title: { en: "Assistive bath bed", es: "Cama de baño asistiva" }, board: { en: "BATH BED", es: "CAMA DE BAÑO" }, status: { en: "BUILT", es: "CONSTRUIDO" }, flap: { en: ["BATH", "BED"], es: ["CAMA DE", "BAÑO"] }, cat: ["device", "mech"], media: [],
       meta: { en: "Social service · 2024", es: "Servicio social · 2024" },
       text: { en: "A bath bed for children with paraplegia, taken from CAD model to assembly and usability testing with real users.", es: "Cama de baño para niños con paraplejía, del modelo CAD al ensamble y pruebas de usabilidad con usuarios reales." },
       points: [
         { en: "CAD design and mechanical assembly.", es: "Diseño CAD y ensamble mecánico." },
         { en: "Usability testing with end users and their families.", es: "Pruebas de usabilidad con usuarios finales y sus familias." }
       ] },
-    { title: { en: "ICU improvement plan", es: "Plan de mejora para UCI" }, flap: { en: ["ICU", "PLAN"], es: ["UCI", "PLAN"] }, cat: ["clinical"], img: "",
+    { title: { en: "ICU improvement plan", es: "Plan de mejora para UCI" }, board: { en: "ICU PLAN", es: "PLAN UCI" }, status: { en: "PLAN", es: "PLAN" }, flap: { en: ["ICU", "PLAN"], es: ["UCI", "PLAN"] }, cat: ["clinical"], media: [],
       meta: { en: "Clinical Engineering", es: "Ingeniería Clínica" },
       text: { en: "An improvement plan for an intensive care unit using clinical-engineering and technology-management methods.", es: "Plan de mejora para una unidad de cuidados intensivos con metodologías de ingeniería clínica y gestión de tecnología." },
       points: [{ en: "Technology assessment and management of ICU equipment.", es: "Evaluación y gestión tecnológica del equipo de la UCI." }] },
-    { title: { en: "CT bone segmentation pipeline", es: "Pipeline de segmentación de hueso en CT" }, flap: { en: ["CT", "BONE"], es: ["CT", "HUESO"] }, cat: ["ai", "clinical"], img: "",
-      meta: { en: "Image Processing", es: "Procesamiento de Imágenes" },
-      text: { en: "A pipeline that segments bone from computed tomography scans.", es: "Un pipeline que segmenta hueso a partir de tomografías computarizadas." },
-      points: [{ en: "Medical image processing and segmentation.", es: "Procesamiento y segmentación de imágenes médicas." }] },
-    { title: { en: "Aortic flow simulation", es: "Simulación de flujo en aorta" }, flap: { en: ["AORTA", "FLOW"], es: ["AORTA", "FLUJO"] }, cat: ["mech"], img: "",
-      meta: { en: "Biofluids", es: "Biofluidos" },
-      text: { en: "Segmented an aorta and ran fluid-flow simulations in SolidWorks.", es: "Segmenté una aorta y realicé simulaciones de flujo de fluidos en SolidWorks." },
-      points: [{ en: "Geometry segmentation and CFD in SolidWorks.", es: "Segmentación de geometría y CFD en SolidWorks." }] },
-    { title: { en: "Ultrasound test phantom", es: "Phantom para pruebas de ultrasonido" }, flap: ["US", "PHANTOM"], cat: ["device"], img: "",
-      meta: { en: "Biomedical imaging", es: "Imagen biomédica" },
-      text: { en: "Built a tissue-mimicking phantom to test and evaluate ultrasound imaging.", es: "Construí un phantom que imita tejido para probar y evaluar imágenes de ultrasonido." },
-      points: [{ en: "Phantom fabrication and imaging tests.", es: "Fabricación del phantom y pruebas de imagen." }] },
-    { title: { en: "Achilles recovery boot orthosis", es: "Órtesis para bota de recuperación de Aquiles" }, flap: { en: ["ORTHO", "SIS"], es: ["ÓRTE", "SIS"] }, cat: ["mech", "device"], img: "",
-      meta: { en: "Mechanical design", es: "Diseño mecánico" },
-      text: { en: "Mechanical design of an orthosis for an Achilles-tendon recovery boot in SolidWorks.", es: "Diseño mecánico en SolidWorks de una órtesis para una bota de recuperación del tendón de Aquiles." },
-      points: [{ en: "CAD modelling in SolidWorks.", es: "Modelado CAD en SolidWorks." }] },
-    { title: { en: "Insulated cooler", es: "Hielera térmica" }, flap: { en: ["COOL", "48 H"], es: ["FRÍO", "48 H"] }, cat: ["mech"], img: "",
+    { title: { en: "Insulated cooler", es: "Hielera térmica" }, board: { en: "48 H COOLER", es: "HIELERA 48 H" }, status: { en: "BUILT", es: "CONSTRUIDO" }, flap: { en: ["COOL", "48 H"], es: ["FRÍO", "48 H"] }, cat: ["mech"], media: [],
       meta: { en: "Thermodynamics", es: "Termodinámica" },
       text: { en: "Designed and built a cooler that keeps its contents cold for more than two days.", es: "Diseñé y construí una hielera que mantiene su contenido frío por más de dos días." },
       points: [{ en: "Applied heat-transfer concepts from the course.", es: "Apliqué conceptos de transferencia de calor del curso." }] }
   ],
   categories: {
     all: { en: "All", es: "Todos" }, device: { en: "Medical devices", es: "Dispositivos médicos" }, ai: { en: "AI & data", es: "IA y datos" },
-    mech: { en: "Mechanical design", es: "Diseño mecánico" }, clinical: { en: "Clinical engineering", es: "Ingeniería clínica" }
+    mech: { en: "Mechanical design", es: "Diseño mecánico" }, clinical: { en: "Clinical engineering", es: "Ingeniería clínica" },
+    research: { en: "Research", es: "Investigación" }, wetlab: { en: "Wet lab", es: "Laboratorio húmedo" }
+  },
+
+  // short branch names for the board (max 11 letters)
+  short: {
+    device: { en: "DEVICE", es: "DISPOSITIVO" }, ai: { en: "AI & DATA", es: "IA Y DATOS" }, mech: { en: "MECHANICAL", es: "MECÁNICA" },
+    clinical: { en: "CLINICAL", es: "CLÍNICA" }, research: { en: "RESEARCH", es: "INVESTIG." }, wetlab: { en: "WET LAB", es: "LAB HÚMEDO" }
   },
 
   research: [
@@ -444,7 +541,8 @@ const UI = {
     intro: "Conecto hospitales, datos y dispositivos: un año de investigación clínica en Boston Children's Hospital – Harvard Medical School, servicio práctico a equipo médico y dispositivos asistivos con IA construidos desde cero.",
     cta1: "Contáctame", cta2: "Ver mis proyectos",
     hExp: "Experiencia", lExp: "Del piso del hospital a los clústeres de investigación: servicio en campo a equipo clínico, un año en el hospital de enseñanza de Harvard e investigación aplicada en IA en Monterrey.",
-    hProj: "Proyectos", lProj: "Dispositivos, software y análisis que diseñé, construí y validé, desde wearables con IA hasta tarjetas electrónicas.",
+    hProj: "Proyectos", lProj: "Dispositivos, software, investigación y trabajo de laboratorio que diseñé, construí y validé. Elige una rama y el tablero se actualiza.",
+    dHint: "Toca o haz clic en un proyecto para ver sus fotos, videos y la historia completa.",
     hRes: "Investigación y presentaciones", lRes: "Trabajo del Fetal-Neonatal Neuroimaging & Developmental Science Center (FNNDSC) en Boston Children's Hospital.",
     hCred: "Formación y certificaciones", lCred: "Título, capacitación y reconocimientos.",
     hVol: "Voluntariado y liderazgo", lVol: "Ingeniería para quien la necesita, y ayudar a otros a contar su historia en el escenario.",
@@ -453,8 +551,8 @@ const UI = {
     email: "Correo", copy: "Copiar", open: "Abrir", loc: "Ubicación"
   },
   extra: {
-    en: { pause: "Pause", play: "Play", details: "Details", copied: "Copied", select: "Select the text", updated: "Last updated", role: "Biomedical Engineer", board: "Split-flap board" },
-    es: { pause: "Pausa", play: "Reproducir", details: "Detalles", copied: "Copiado", select: "Selecciona el texto", updated: "Última actualización", role: "Ingeniero Biomédico", board: "Tablero de letras" }
+    en: { pause: "Pause", play: "Play", details: "Details", copied: "Copied", select: "Select the text", updated: "Last updated", role: "Biomedical Engineer", board: "Split-flap board", view: "View project", photo: "photo", photos: "photos", video: "video", videos: "videos", hName: "Project", hBranch: "Branch", hStatus: "Status", project: "project", projects: "projects" },
+    es: { pause: "Pausa", play: "Reproducir", details: "Detalles", copied: "Copiado", select: "Selecciona el texto", updated: "Última actualización", role: "Ingeniero Biomédico", board: "Tablero de letras", view: "Ver proyecto", photo: "foto", photos: "fotos", video: "video", videos: "videos", hName: "Proyecto", hBranch: "Rama", hStatus: "Estado", project: "proyecto", projects: "proyectos" }
   }
 };
 
@@ -511,25 +609,129 @@ pb.addEventListener("click", () => { paused = !paused; pb.setAttribute("aria-pre
 
 /* ---------- sections ---------- */
 const sw = c => `<i class="sw" style="background:var(--${c})"></i>`;
-let filter = "all";
-function renderProjects(animate) {
-  const list = SITE.projects.filter(p => filter === "all" || p.cat.includes(filter));
-  $("#pgrid").innerHTML = list.map((p, k) => `
-    <article class="pc${p.big && filter === "all" ? " big" : ""}" style="--i:${Math.min(k, 8)}">
-      <div class="pv">${p.img ? `<img src="${esc(p.img)}" alt="${esc(L(p.title))}" loading="lazy">` : `<div class="mini"></div>`}</div>
-      <div class="pb"><div class="meta">${esc(L(p.meta))}</div><h3>${esc(L(p.title))}</h3><p>${esc(L(p.text))}</p>
-        <details><summary>${X("details")}</summary><ul>${p.points.map(x => `<li>${esc(L(x))}</li>`).join("")}</ul></details></div>
-    </article>`).join("");
-  document.querySelectorAll("#pgrid .pc").forEach((card, k) => {
-    const host = card.querySelector(".mini"); if (!host) return;
-    const t = makeGrid(host, 27), lines = ["", ...L(list[k].flap)];
-    show(t, lines, 9);
-    card.addEventListener("mouseenter", () => { t.forEach(x => x.dataset.ch = ""); show(t, lines, 9); });
-  });
-  const g = $("#pgrid"); g.classList.remove("enter"); if (animate && !reduce) { void g.offsetWidth; g.classList.add("enter"); }
-  $("#chips").innerHTML = Object.entries(SITE.categories).map(([k, v]) => `<button type="button" data-f="${k}" aria-pressed="${k === filter}">${esc(L(v))}</button>`).join("");
+let filter = "all", curList = [];
+const M = f => "media/" + f;
+const isVid = f => /\.mp4$/i.test(f);
+const poster = f => M(f.replace(/\.mp4$/i, ".jpg"));
+function mediaEl(f) {
+  return isVid(f)
+    ? `<video src="${esc(M(f))}" poster="${esc(poster(f))}" muted loop playsinline${reduce ? "" : " autoplay"}></video>`
+    : `<img src="${esc(M(f))}" alt="" decoding="async">`;
 }
-$("#chips").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.f === filter) return; filter = b.dataset.f; renderProjects(true); });
+const BCOL = { device: "b", ai: "y", mech: "o", clinical: "r", research: "g", wetlab: "w" };
+const narrow = matchMedia("(max-width: 700px)");
+let rowsEl = [], layoutCols = 0;
+const cols = () => narrow.matches ? [["c", 1], [" ", 1], ["name", 18]] : [["c", 1], [" ", 1], ["name", 18], [" ", 1], ["branch", 11], [" ", 1], ["status", 10]];
+const colCount = () => cols().reduce((a, [, w]) => a + w, 0);
+const pad = (t, n) => { const c = [...String(t).toUpperCase()].slice(0, n); while (c.length < n) c.push(" "); return c; };
+function rowChars(p) {
+  if (!p) return Array(colCount()).fill(" ");
+  return cols().flatMap(([k, n]) => k === "c" ? [BCOL[p.cat[0]] || "w"] : k === " " ? [" "] : k === "name" ? pad(L(p.board), n) : k === "branch" ? pad(L(SITE.short[p.cat[0]]), n) : pad(L(p.status), n));
+}
+function buildBoard() {
+  const C = cols(), n = colCount();
+  layoutCols = n;
+  $("#dwrap").style.setProperty("--n", n);
+  let x = 1;
+  $("#dhead").innerHTML = C.map(([k, w]) => { const h = { name: X("hName"), branch: X("hBranch"), status: X("hStatus") }[k]; const out = h ? `<span style="grid-column:${x} / span ${w}">${h}</span>` : ""; x += w; return out; }).join("");
+  $("#drows").innerHTML = SITE.projects.map(() => `<button type="button" class="drow"></button>`).join("");
+  rowsEl = [...$("#drows").children].map(r => ({ el: r, tiles: makeGrid(r, n) }));
+}
+function renderProjects(animate) {
+  if (layoutCols !== colCount() || !rowsEl.length) buildBoard();
+  else { let x = 1; $("#dhead").innerHTML = cols().map(([k, w]) => { const h = { name: X("hName"), branch: X("hBranch"), status: X("hStatus") }[k]; const out = h ? `<span style="grid-column:${x} / span ${w}">${h}</span>` : ""; x += w; return out; }).join(""); }
+  curList = SITE.projects.filter(p => filter === "all" || p.cat.includes(filter));
+  const nameEnd = 20;
+  rowsEl.forEach((r, i) => {
+    const p = curList[i];
+    r.el.disabled = !p; r.el.dataset.k = i;
+    if (p) { r.el.setAttribute("aria-label", `${L(p.title)} · ${L(SITE.categories[p.cat[0]])} · ${L(p.status)}`); r.el.removeAttribute("aria-hidden"); r.el.tabIndex = 0; }
+    else { r.el.removeAttribute("aria-label"); r.el.setAttribute("aria-hidden", "true"); r.el.tabIndex = -1; }
+    const chars = rowChars(p);
+    if (animate) r.tiles.forEach(t => { if (t.dataset.ch !== " ") t.dataset.ch = ""; });
+    chars.forEach((ch, j) => { const t = r.tiles[j]; if (t.dataset.ch === ch) return; t.dataset.ch = ch; flipTo(t, ch, i * 45 + j * 14 + Math.random() * 60); });
+    r.tiles.forEach((t, j) => t.classList.toggle("dim", j > nameEnd));
+  });
+  $("#dcount").textContent = `${curList.length} ${X(curList.length === 1 ? "project" : "projects")}`;
+  $("#chips").innerHTML = Object.entries(SITE.categories).map(([k, v]) => {
+    const n = k === "all" ? SITE.projects.length : SITE.projects.filter(p => p.cat.includes(k)).length;
+    return n ? `<button type="button" data-f="${k}" aria-pressed="${k === filter}">${k !== "all" ? `<i style="background:var(--${BCOL[k]})"></i>` : ""}${esc(L(v))}<span>${n}</span></button>` : "";
+  }).join("");
+  hidePeek();
+}
+$("#chips").addEventListener("click", e => { const b = e.target.closest("button"); if (!b || b.dataset.f === filter) return; filter = b.dataset.f; renderProjects(true); });
+narrow.addEventListener("change", () => { rowsEl = []; renderProjects(true); });
+
+/* hover: the row re-flips and a picture slides in beside it */
+const peek = $("#peek");
+let peekK = -1;
+function showPeek(row) {
+  const k = +row.dataset.k, p = curList[k]; if (!p) return;
+  rowsEl.forEach(r => r.el.classList.toggle("on", r.el === row));
+  if (k === peekK) return; peekK = k;
+  const r = rowsEl[k];
+  if (!reduce) rowChars(p).forEach((ch, j) => { if (ch !== " " && !BCOL_SET.has(ch)) { r.tiles[j].dataset.ch = ch; flipTo(r.tiles[j], ch, j * 12); } });
+  if (!p.media.length) { peek.classList.remove("on"); return; }
+  const n = p.media.length;
+  peek.innerHTML = mediaEl(p.media[0]); peek.dataset.n = n > 1 ? `+${n - 1}` : "";
+  const box = $("#dwrap").getBoundingClientRect(), rb = row.getBoundingClientRect(), h = peek.offsetHeight;
+  const y = Math.max(0, Math.min(box.height - h, rb.top - box.top + rb.height / 2 - h / 2));
+  peek.style.setProperty("--y", y + "px"); peek.classList.add("on");
+}
+const BCOL_SET = new Set(Object.values(BCOL));
+function hidePeek() { peek.classList.remove("on"); peekK = -1; rowsEl.forEach(r => r.el.classList.remove("on")); setTimeout(() => { if (peekK < 0) peek.innerHTML = ""; }, 300); }
+$("#drows").addEventListener("pointerover", e => { const row = e.target.closest(".drow"); if (row && !row.disabled && e.pointerType === "mouse") showPeek(row); });
+$("#drows").addEventListener("pointermove", e => {
+  if (e.pointerType !== "mouse") return;
+  const box = $("#dwrap").getBoundingClientRect(), w = peek.offsetWidth;
+  const x = Math.max(0, Math.min(box.width - w + 40, e.clientX - box.left + 36));
+  peek.style.setProperty("--x", x + "px");
+});
+$("#drows").addEventListener("focusin", e => { const row = e.target.closest(".drow"); if (row && !row.disabled) showPeek(row); });
+$("#dwrap").addEventListener("pointerleave", hidePeek);
+$("#drows").addEventListener("focusout", e => { if (!$("#drows").contains(e.relatedTarget)) hidePeek(); });
+$("#drows").addEventListener("click", e => { const row = e.target.closest(".drow"); if (row && !row.disabled) openProject(curList[+row.dataset.k]); });
+
+/* project viewer */
+const pd = $("#pd"), gt = $("#gtrack");
+let gi = 0, gitems = [];
+function openProject(p) {
+  gitems = p.media.length ? p.media : [null];
+  gt.innerHTML = gitems.map(f => f === null ? `<div class="mini"></div>` : isVid(f)
+    ? `<video src="${esc(M(f))}" poster="${esc(poster(f))}" muted loop playsinline controls preload="metadata"></video>`
+    : `<img src="${esc(M(f))}" alt="${esc(L(p.title))}" loading="lazy" decoding="async">`).join("");
+  const host = gt.querySelector(".mini"); if (host) show(makeGrid(host, 27), ["", ...L(p.flap)], 9);
+  $("#thumbs").innerHTML = gitems.length > 1 ? gitems.map((f, i) => `<button type="button" class="${isVid(f) ? "v" : ""}" data-g="${i}" aria-label="${i + 1}"><img src="${esc(isVid(f) ? poster(f) : M(f))}" alt="" loading="lazy"></button>`).join("") : "";
+  $("#gl").hidden = $("#gr").hidden = gitems.length < 2;
+  $("#pdm").textContent = L(p.meta); $("#pdt").textContent = L(p.title); $("#pdp").textContent = L(p.text);
+  $("#pdu").innerHTML = p.points.map(x => `<li>${esc(L(x))}</li>`).join("");
+  $("#pdtags").innerHTML = p.cat.map(c => `<span>${esc(L(SITE.categories[c]))}</span>`).join("");
+  pd.showModal(); gt.scrollLeft = 0; gi = -1; gSync();
+}
+function gSync() {
+  const k = Math.round(gt.scrollLeft / Math.max(1, gt.clientWidth));
+  if (k === gi) return; gi = k;
+  [...gt.children].forEach((m, i) => { if (m.tagName === "VIDEO") i === k ? m.play().catch(() => {}) : m.pause(); });
+  [...$("#thumbs").children].forEach((b, i) => b.setAttribute("aria-current", i === k));
+  $("#gl").disabled = k === 0; $("#gr").disabled = k === gitems.length - 1;
+}
+const gGo = k => gt.scrollTo({ left: Math.max(0, Math.min(gitems.length - 1, k)) * gt.clientWidth, behavior: reduce ? "auto" : "smooth" });
+gt.addEventListener("scroll", () => requestAnimationFrame(gSync), { passive: true });
+$("#thumbs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) gGo(+b.dataset.g); });
+$("#gl").addEventListener("click", () => gGo(gi - 1)); $("#gr").addEventListener("click", () => gGo(gi + 1));
+pd.addEventListener("keydown", e => { if (e.key === "ArrowRight") gGo(gi + 1); if (e.key === "ArrowLeft") gGo(gi - 1); });
+function closePd() {
+  if (!pd.open || pd.classList.contains("closing")) return;
+  if (reduce) { pd.close(); return; }
+  pd.classList.add("closing");
+  setTimeout(() => { pd.classList.remove("closing"); pd.close(); }, 180);
+}
+$("#pdx").addEventListener("click", closePd);
+pd.addEventListener("click", e => { if (e.target === pd) closePd(); });
+pd.addEventListener("cancel", e => { e.preventDefault(); closePd(); });
+let lastRow = null;
+$("#drows").addEventListener("click", e => lastRow = e.target.closest(".drow"), true);
+pd.addEventListener("close", () => { gt.querySelectorAll("video").forEach(v => v.pause()); lastRow?.focus({ preventScroll: true }); });
 
 function render() {
   document.documentElement.lang = lang;
@@ -551,7 +753,7 @@ function render() {
     </article>`).join("");
   renderProjects();
   $("#pubs").innerHTML = SITE.research.map(r => `
-    <div class="pub"><span class="role" style="background:var(--${r.color})">${esc(L(r.role))}</span>
+    <div class="pub"><span class="role r-${r.color}" style="background:var(--${r.color})">${esc(L(r.role))}</span>
     <div><h3>${esc(L(r.title))}</h3><p>${esc(L(r.where))}</p></div></div>`).join("");
   $("#creds").innerHTML = SITE.credentials.map(c => `
     <div class="cc"><span class="k">${esc(L(c.kind))}</span><h3>${esc(L(c.title))}</h3><p>${esc(L(c.text))}</p><span class="st ${c.status}">${esc(L(c.label))}</span></div>`).join("");
