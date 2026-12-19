@@ -218,11 +218,15 @@ html{scroll-behavior:smooth;scroll-padding-top:72px}
 </dialog>
 
 <style>
-.pub{display:grid;grid-template-columns:150px 1fr;gap:24px;padding:22px 0;border-top:1px solid var(--line)}
+.pub{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:22px 0;border-top:1px solid var(--line)}
 .pub:first-child{border-top:0}
 .role{font:700 13px Inter;align-self:start;justify-self:start;padding:4px 10px;border-radius:6px;color:#fff}
 .role.r-o,.role.r-y,.role.r-w{color:#1a1206}.role.r-g{background:#1d7a4c!important}
-.pub h3{font-size:19px}.pub p{margin:6px 0 0;color:var(--mute)}
+.pub h3{font-size:19px}.pub .did{color:var(--ink);opacity:.86}
+.vbtn{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;margin-top:12px;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--acc);background:transparent;color:var(--acc);font:600 14px Inter;cursor:pointer;transition:background-color 200ms ease,color 200ms ease,transform 160ms var(--ease-out)}
+.vbtn span{transition:transform 200ms var(--ease-out)}
+.vbtn:active{transform:scale(.96)}
+@media(hover:hover) and (pointer:fine){.vbtn:hover{background:var(--acc);color:var(--on-acc)}.vbtn:hover span{transform:translateX(3px)}}.pub p{margin:6px 0 0;color:var(--mute)}
 @media(max-width:640px){.pub{grid-template-columns:1fr;gap:8px}}
 </style>
 <section class="band" id="research"><div class="wrap">
@@ -319,9 +323,9 @@ const SITE = {
   },
 
   stats: [
-    ["94.11", { en: "GPA out of 100", es: "promedio sobre 100" }],
+    ["94", { en: "GPA out of 100", es: "promedio sobre 100" }],
     ["7,098", { en: "samples in the genomic study I led", es: "muestras en el estudio genómico que lideré" }],
-    [{ en: "1st", es: "1er" }, { en: "author, fetal MRI study", es: "autor, estudio de resonancia fetal" }],
+    ["~90", { en: "fetal MRI scans in the study I led", es: "resonancias fetales en el estudio que lideré" }],
     ["2", { en: "conference presentations in 2026", es: "presentaciones en congresos en 2026" }]
   ],
 
@@ -341,7 +345,7 @@ const SITE = {
       points: [
         { en: "Led a family-based genetic association study (GWAS) in 2,366 congenital heart disease trios (7,098 samples), with replication in an independent cohort of 1,348 trios.", es: "Lideré un estudio de asociación genética familiar (GWAS) en 2,366 tríos con cardiopatía congénita (7,098 muestras), con replicación en una cohorte independiente de 1,348 tríos." },
         { en: "Defined acceptance criteria (missingness, Hardy–Weinberg, MAF, Mendelian errors) and documented every exclusion from raw data to final cohort.", es: "Definí criterios de aceptación (datos faltantes, Hardy–Weinberg, MAF, errores mendelianos) y documenté cada exclusión, de los datos crudos a la cohorte final." },
-        { en: "First author of a fetal MRI study (~90 fetuses, 19–37 weeks) on brain development in heterotaxy syndrome.", es: "Primer autor de un estudio de resonancia magnética fetal (~90 fetos, 19–37 semanas) sobre el desarrollo cerebral en el síndrome de heterotaxia." },
+        { en: "Project lead of a fetal MRI study (~90 fetuses, 19–37 weeks) on brain development in heterotaxy syndrome.", es: "Líder del proyecto de un estudio de resonancia magnética fetal (~90 fetos, 19–37 semanas) sobre el desarrollo cerebral en el síndrome de heterotaxia." },
         { en: "Ran ~15,800 cross-validated LASSO models with permutation testing on longitudinal imaging data to search for early predictors.", es: "Corrí ~15,800 modelos LASSO con validación cruzada y pruebas de permutación sobre datos de imagen longitudinales para buscar predictores tempranos." },
         { en: "Used and managed clinical data in Epic EHR; worked in the NICU and rotated through high-specialty clinical and surgical areas.", es: "Usé y gestioné datos clínicos en Epic EHR; trabajé en la UCI neonatal y roté por áreas clínicas y quirúrgicas de alta especialidad." }
       ],
@@ -380,7 +384,7 @@ const SITE = {
         { en: "Prepared FMEA, regulatory roadmap, ethics assessment and TRL4 checklist.", es: "Preparé el FMEA, la ruta regulatoria, la evaluación ética y la lista de verificación TRL4." }
       ] },
     { title: { en: "Fetal brain MRI in heterotaxy", es: "Resonancia cerebral fetal en heterotaxia" }, board: { en: "FETAL BRAIN MRI", es: "MRI CEREBRAL FETAL" }, status: { en: "PRESENTED", es: "PRESENTADO" }, flap: ["FETAL", "MRI"], cat: ["research", "ai"], media: ["fetal-1.jpg","fetal-6.jpg","fetal-7.jpg","fetal-8.jpg","fetal-9.jpg","fetal-2.jpg","fetal-3.jpg","fetal-4.jpg","fetal-5.jpg","fetal-10.jpg","fetal-11.jpg","fetal-12.jpg"],
-      meta: { en: "First author · Boston Children's Hospital · 2025–2026", es: "Primer autor · Boston Children's Hospital · 2025–2026" },
+      meta: { en: "Project lead · Boston Children's Hospital · 2025–2026", es: "Líder del proyecto · Boston Children's Hospital · 2025–2026" },
       text: { en: "How the fetal brain grows when the heart and organs develop on the wrong side of the body, measured on ~90 fetal MRI scans.", es: "Cómo crece el cerebro fetal cuando el corazón y los órganos se desarrollan del lado equivocado del cuerpo, medido en ~90 resonancias fetales." },
       points: [
         { en: "Segmented and quality-checked fetal brain MRI from 19 to 37 weeks of gestation.", es: "Segmenté y verifiqué la calidad de resonancias cerebrales fetales de 19 a 37 semanas de gestación." },
@@ -491,25 +495,31 @@ const SITE = {
   },
 
   research: [
-    { role: { en: "First author", es: "Primer autor" }, color: "b", title: { en: "Fetal brain development in heterotaxy syndrome", es: "Desarrollo cerebral fetal en el síndrome de heterotaxia" },
-      where: { en: "Poster, Weinstein Cardiovascular Development & Regeneration Conference 2026, New York · Oral presentation, FNNDSC Symposium 2026, Boston Children's Hospital", es: "Póster, Weinstein Cardiovascular Development & Regeneration Conference 2026, Nueva York · Presentación oral, FNNDSC Symposium 2026, Boston Children's Hospital" } },
-    { role: { en: "Presenter", es: "Presentador" }, color: "o", title: { en: "Family-based genetic association study in congenital heart disease", es: "Estudio de asociación genética familiar en cardiopatías congénitas" },
+    { role: { en: "Project lead", es: "Líder del proyecto" }, color: "b", title: { en: "Fetal brain development in heterotaxy syndrome", es: "Desarrollo cerebral fetal en el síndrome de heterotaxia" },
+      did: { en: "Led the study end to end: segmentation and quality control of ~90 fetal MRI scans (19–37 weeks), cortical measurements, statistical analysis and figures.", es: "Lideré el estudio de principio a fin: segmentación y control de calidad de ~90 resonancias fetales (19–37 semanas), mediciones corticales, análisis estadístico y figuras." },
+      where: { en: "Poster, Weinstein Cardiovascular Development & Regeneration Conference 2026, New York · Oral presentation, FNNDSC Symposium 2026, Boston Children's Hospital", es: "Póster, Weinstein Cardiovascular Development & Regeneration Conference 2026, Nueva York · Presentación oral, FNNDSC Symposium 2026, Boston Children's Hospital" },
+      media: ["fetal-2.jpg", "fetal-3.jpg", "fetal-4.jpg", "fetal-5.jpg"], btn: "photos" },
+    { role: { en: "Project lead · Presenter", es: "Líder del proyecto · Presentador" }, color: "o", title: { en: "Family-based genetic association study in congenital heart disease", es: "Estudio de asociación genética familiar en cardiopatías congénitas" },
+      did: { en: "Led the quality control and family-based association analysis of 2,366 trios (7,098 samples), its replication in 1,348 trios, and presented the work.", es: "Lideré el control de calidad y el análisis de asociación familiar de 2,366 tríos (7,098 muestras), su replicación en 1,348 tríos, y presenté el trabajo." },
       where: { en: "Research presentation, Boston Children's Hospital, June 2026", es: "Presentación de investigación, Boston Children's Hospital, junio 2026" } },
     { role: { en: "Co-author", es: "Coautor" }, color: "g", title: { en: "Brain age in 22q11.2 deletion syndrome and congenital heart disease", es: "Edad cerebral en el síndrome de deleción 22q11.2 y cardiopatías congénitas" },
-      where: { en: "MRI processing for the brain-age analysis", es: "Procesamiento de resonancias para el análisis de edad cerebral" } }
+      did: { en: "Processed the MRI scans used in the brain-age analysis.", es: "Procesé las resonancias usadas en el análisis de edad cerebral." } }
   ],
 
   // status: "done" or "prog" (in progress)
   credentials: [
     { kind: { en: "Degree", es: "Título" }, title: { en: "B.S. Biomedical Engineering", es: "Ingeniería Biomédica" }, status: "done",
-      text: { en: "Tecnológico de Monterrey, Campus Monterrey · Aug 2022 – Dec 2026 · GPA 94.11/100", es: "Tecnológico de Monterrey, Campus Monterrey · ago 2022 – dic 2026 · Promedio 94.11/100" },
+      text: { en: "Tecnológico de Monterrey, Campus Monterrey · Aug 2022 – Dec 2026 · GPA 94/100", es: "Tecnológico de Monterrey, Campus Monterrey · ago 2022 – dic 2026 · Promedio 94/100" },
       label: { en: "Graduating Dec 2026", es: "Graduación dic 2026" } },
     { kind: { en: "Certification", es: "Certificación" }, title: "Lean Six Sigma Belts", status: "prog",
       text: { en: "Process improvement and statistical quality methods.", es: "Mejora de procesos y métodos estadísticos de calidad." },
       label: { en: "In progress · 2026", es: "En curso · 2026" } },
-    { kind: { en: "Training", es: "Capacitación" }, title: "STEM MasterClasses", status: "done", text: "Boston Scientific.", label: "2026" },
+    { kind: { en: "Training · Boston Scientific", es: "Capacitación · Boston Scientific" }, title: "STEM Master Classes", status: "done",
+      text: { en: "Boston Scientific México's 14-hour online program on medical technologies and therapies, Fall 2026 edition.", es: "Programa en línea de 14 horas de Boston Scientific México sobre tecnologías y terapias médicas, edición Otoño 2026." },
+      label: "2026", media: ["cert-bs.jpg"], btn: "cert" },
     { kind: { en: "Recognition", es: "Reconocimiento" }, title: { en: "EXATEC Generation Leader", es: "Líder de Generación EXATEC" }, status: "done",
-      text: { en: "December 2026 graduating class, Tecnológico de Monterrey.", es: "Generación de diciembre 2026, Tecnológico de Monterrey." }, label: "2026" },
+      text: { en: "December 2026 graduating class, Tecnológico de Monterrey, Campus Monterrey.", es: "Generación de diciembre 2026, Tecnológico de Monterrey, Campus Monterrey." }, label: "2026",
+      media: ["exatec-1.jpg", "exatec-2.jpg"], btn: "photos" },
     { kind: { en: "Scholarship", es: "Beca" }, title: { en: "“Academic Talent” scholarship", es: "Beca “Talento Académico”" }, status: "done",
       text: "Tecnológico de Monterrey.", label: "2022" }
   ],
@@ -522,7 +532,7 @@ const SITE = {
     { kind: { en: "Leadership · 2023", es: "Liderazgo · 2023" }, title: { en: "TEDx speaker advisor", es: "Asesor de ponentes TEDx" },
       text: { en: "Helped speakers shape and rehearse their talks at Tecnológico de Monterrey, and worked the event.", es: "Ayudé a los ponentes a dar forma y ensayar sus charlas en el Tecnológico de Monterrey, y apoyé en el evento." } },
     { kind: { en: "Leadership · 2026", es: "Liderazgo · 2026" }, title: { en: "EXATEC Generation Leader", es: "Líder de Generación EXATEC" },
-      text: { en: "Chosen to represent the December 2026 graduating class.", es: "Elegido para representar a la generación de diciembre 2026." } }
+      text: { en: "Chosen to represent the December 2026 graduating class.", es: "Elegido para representar a la generación de diciembre 2026." }, media: ["exatec-1.jpg", "exatec-2.jpg"], btn: "photos" }
   ],
 
   skills: [
@@ -560,8 +570,8 @@ const UI = {
     email: "Correo", copy: "Copiar", open: "Abrir", loc: "Ubicación"
   },
   extra: {
-    en: { pause: "Pause", play: "Play", details: "Details", copied: "Copied", select: "Select the text", updated: "Last updated", role: "Biomedical Engineer", board: "Split-flap board", view: "View project", photo: "photo", photos: "photos", video: "video", videos: "videos", hName: "Project", hBranch: "Branch", hStatus: "Status", project: "project", projects: "projects" },
-    es: { pause: "Pausa", play: "Reproducir", details: "Detalles", copied: "Copiado", select: "Selecciona el texto", updated: "Última actualización", role: "Ingeniero Biomédico", board: "Tablero de letras", view: "Ver proyecto", photo: "foto", photos: "fotos", video: "video", videos: "videos", hName: "Proyecto", hBranch: "Rama", hStatus: "Estado", project: "proyecto", projects: "proyectos" }
+    en: { pause: "Pause", play: "Play", details: "Details", copied: "Copied", select: "Select the text", updated: "Last updated", role: "Biomedical Engineer", board: "Split-flap board", view: "View project", photo: "photo", photos: "photos", video: "video", videos: "videos", hName: "Project", hBranch: "Branch", hStatus: "Status", project: "project", projects: "projects", seeCert: "View certificate", seePhotos: "View photos" },
+    es: { pause: "Pausa", play: "Reproducir", details: "Detalles", copied: "Copiado", select: "Selecciona el texto", updated: "Última actualización", role: "Ingeniero Biomédico", board: "Tablero de letras", view: "Ver proyecto", photo: "foto", photos: "fotos", video: "video", videos: "videos", hName: "Proyecto", hBranch: "Rama", hStatus: "Estado", project: "proyecto", projects: "proyectos", seeCert: "Ver certificado", seePhotos: "Ver fotos" }
   }
 };
 
@@ -755,6 +765,14 @@ let lastRow = null;
 $("#boards").addEventListener("click", e => lastRow = e.target.closest(".drow"), true);
 pd.addEventListener("close", () => { gt.querySelectorAll("video").forEach(v => v.pause()); lastRow?.focus({ preventScroll: true }); });
 
+/* "View certificate / photos" buttons open the same viewer as the projects */
+const vbtn = (x, list, i) => x.media && x.media.length ? `<button type="button" class="vbtn" data-v="${list}:${i}">${X(x.btn === "cert" ? "seeCert" : "seePhotos")}<span aria-hidden="true">→</span></button>` : "";
+document.addEventListener("click", e => {
+  const b = e.target.closest(".vbtn"); if (!b) return;
+  const [list, i] = b.dataset.v.split(":"), x = SITE[list][+i];
+  lastRow = b;
+  openProject({ title: x.title, meta: x.kind || x.role || "", text: x.text || x.did || "", points: [], cat: [], media: x.media, flap: ["", ""] });
+});
 function render() {
   document.documentElement.lang = lang;
   document.querySelectorAll("[data-i]").forEach(el => {
@@ -774,13 +792,13 @@ function render() {
         <div class="tags">${L(j.tags).map(t => `<span>${esc(t)}</span>`).join("")}</div></div>
     </article>`).join("");
   renderProjects();
-  $("#pubs").innerHTML = SITE.research.map(r => `
+  $("#pubs").innerHTML = SITE.research.map((r, i) => `
     <div class="pub"><span class="role r-${r.color}" style="background:var(--${r.color})">${esc(L(r.role))}</span>
-    <div><h3>${esc(L(r.title))}</h3><p>${esc(L(r.where))}</p></div></div>`).join("");
-  $("#creds").innerHTML = SITE.credentials.map(c => `
-    <div class="cc"><span class="k">${esc(L(c.kind))}</span><h3>${esc(L(c.title))}</h3><p>${esc(L(c.text))}</p><span class="st ${c.status}">${esc(L(c.label))}</span></div>`).join("");
-  $("#vols").innerHTML = SITE.volunteering.map(v => `
-    <div class="cc"><span class="k">${esc(L(v.kind))}</span><h3>${esc(L(v.title))}</h3><p>${esc(L(v.text))}</p></div>`).join("");
+    <div><h3>${esc(L(r.title))}</h3><p class="did">${esc(L(r.did))}</p>${r.where ? `<p>${esc(L(r.where))}</p>` : ""}${vbtn(r, "research", i)}</div></div>`).join("");
+  $("#creds").innerHTML = SITE.credentials.map((c, i) => `
+    <div class="cc"><span class="k">${esc(L(c.kind))}</span><h3>${esc(L(c.title))}</h3><p>${esc(L(c.text))}</p><span class="st ${c.status}">${esc(L(c.label))}</span>${vbtn(c, "credentials", i)}</div>`).join("");
+  $("#vols").innerHTML = SITE.volunteering.map((v, i) => `
+    <div class="cc"><span class="k">${esc(L(v.kind))}</span><h3>${esc(L(v.title))}</h3><p>${esc(L(v.text))}</p>${vbtn(v, "volunteering", i)}</div>`).join("");
   $("#skl").innerHTML = SITE.skills.map(s => `
     <div class="cc"><h3>${sw(s.color)}${esc(L(s.title))}</h3><div class="tags">${L(s.items).map(i => `<span>${esc(i)}</span>`).join("")}</div></div>`).join("");
   $("#foot").textContent = `Abraham Ureña Rodríguez · ${X("role")} · ${X("updated")} ${L(SITE.updated)}`;
