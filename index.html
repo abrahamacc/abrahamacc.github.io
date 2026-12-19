@@ -511,6 +511,9 @@ const SITE = {
     { kind: { en: "Degree", es: "Título" }, title: { en: "B.S. Biomedical Engineering", es: "Ingeniería Biomédica" }, status: "done",
       text: { en: "Tecnológico de Monterrey, Campus Monterrey · Aug 2022 – Dec 2026 · GPA 94/100", es: "Tecnológico de Monterrey, Campus Monterrey · ago 2022 – dic 2026 · Promedio 94/100" },
       label: { en: "Graduating Dec 2026", es: "Graduación dic 2026" } },
+    { kind: { en: "Exam · CENEVAL", es: "Examen · CENEVAL" }, title: { en: "EGEL Biomedical Engineering", es: "EGEL Ingeniería Biomédica" }, status: "done",
+      text: { en: "National exit exam for Biomedical Engineering graduates. Certificate of satisfactory performance.", es: "Examen General para el Egreso de la Licenciatura en Ingeniería Biomédica. Testimonio de Desempeño Satisfactorio." },
+      label: { en: "Passed · Nov 2026", es: "Aprobado · nov 2026" }, media: ["cert-ceneval.jpg"], btn: "cert" },
     { kind: { en: "Certification", es: "Certificación" }, title: "Lean Six Sigma Belts", status: "prog",
       text: { en: "Process improvement and statistical quality methods.", es: "Mejora de procesos y métodos estadísticos de calidad." },
       label: { en: "In progress · 2026", es: "En curso · 2026" } },
@@ -526,7 +529,8 @@ const SITE = {
 
   volunteering: [
     { kind: { en: "Social service · 2022–2025", es: "Servicio social · 2022–2025" }, title: { en: "Foundations YEPEZ, FICAE, Cumbre Cotidiana & JANN", es: "Fundaciones YEPEZ, FICAE, Cumbre Cotidiana y JANN" },
-      text: { en: "Community social service with four foundations during my degree.", es: "Servicio social comunitario con cuatro fundaciones durante la carrera." } },
+      text: { en: "580 hours of community social service with four foundations during my degree.", es: "580 horas de servicio social comunitario con cuatro fundaciones durante la carrera." },
+      media: ["cert-servicio.jpg"], btn: "letter" },
     { kind: { en: "Social service · 2024", es: "Servicio social · 2024" }, title: { en: "Bath bed for children with paraplegia", es: "Cama de baño para niños con paraplejía" },
       text: { en: "Designed and built an assistive bath bed and tested it with the families who use it.", es: "Diseñé y construí una cama de baño asistiva y la probé con las familias que la usan." } },
     { kind: { en: "Leadership · 2023", es: "Liderazgo · 2023" }, title: { en: "TEDx speaker advisor", es: "Asesor de ponentes TEDx" },
@@ -570,8 +574,8 @@ const UI = {
     email: "Correo", copy: "Copiar", open: "Abrir", loc: "Ubicación"
   },
   extra: {
-    en: { pause: "Pause", play: "Play", details: "Details", copied: "Copied", select: "Select the text", updated: "Last updated", role: "Biomedical Engineer", board: "Split-flap board", view: "View project", photo: "photo", photos: "photos", video: "video", videos: "videos", hName: "Project", hBranch: "Branch", hStatus: "Status", project: "project", projects: "projects", seeCert: "View certificate", seePhotos: "View photos" },
-    es: { pause: "Pausa", play: "Reproducir", details: "Detalles", copied: "Copiado", select: "Selecciona el texto", updated: "Última actualización", role: "Ingeniero Biomédico", board: "Tablero de letras", view: "Ver proyecto", photo: "foto", photos: "fotos", video: "video", videos: "videos", hName: "Proyecto", hBranch: "Rama", hStatus: "Estado", project: "proyecto", projects: "proyectos", seeCert: "Ver certificado", seePhotos: "Ver fotos" }
+    en: { pause: "Pause", play: "Play", details: "Details", copied: "Copied", select: "Select the text", updated: "Last updated", role: "Biomedical Engineer", board: "Split-flap board", view: "View project", photo: "photo", photos: "photos", video: "video", videos: "videos", hName: "Project", hBranch: "Branch", hStatus: "Status", project: "project", projects: "projects", seeCert: "View certificate", seePhotos: "View photos", seeLetter: "View letter" },
+    es: { pause: "Pausa", play: "Reproducir", details: "Detalles", copied: "Copiado", select: "Selecciona el texto", updated: "Última actualización", role: "Ingeniero Biomédico", board: "Tablero de letras", view: "Ver proyecto", photo: "foto", photos: "fotos", video: "video", videos: "videos", hName: "Proyecto", hBranch: "Rama", hStatus: "Estado", project: "proyecto", projects: "proyectos", seeCert: "Ver certificado", seePhotos: "Ver fotos", seeLetter: "Ver constancia" }
   }
 };
 
@@ -766,7 +770,7 @@ $("#boards").addEventListener("click", e => lastRow = e.target.closest(".drow"),
 pd.addEventListener("close", () => { gt.querySelectorAll("video").forEach(v => v.pause()); lastRow?.focus({ preventScroll: true }); });
 
 /* "View certificate / photos" buttons open the same viewer as the projects */
-const vbtn = (x, list, i) => x.media && x.media.length ? `<button type="button" class="vbtn" data-v="${list}:${i}">${X(x.btn === "cert" ? "seeCert" : "seePhotos")}<span aria-hidden="true">→</span></button>` : "";
+const vbtn = (x, list, i) => x.media && x.media.length ? `<button type="button" class="vbtn" data-v="${list}:${i}">${X(x.btn === "cert" ? "seeCert" : x.btn === "letter" ? "seeLetter" : "seePhotos")}<span aria-hidden="true">→</span></button>` : "";
 document.addEventListener("click", e => {
   const b = e.target.closest(".vbtn"); if (!b) return;
   const [list, i] = b.dataset.v.split(":"), x = SITE[list][+i];
